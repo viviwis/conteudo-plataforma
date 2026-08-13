@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Configurações de referência — Neuroprime Academy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F4F6F9; --surface:#FFFFFF; --surface-2:#EEF2F7;
+    --border:#E2E8F0; --border-soft:#EBEFF5;
+    --hi:#17212E; --mid:#55657A; --dim:#8A97A8;
+    --trace:#10B3A0; --teal-ink:#0A8074; --alert:#E5484D;
+    --c1:#2E8FD6; --c2:#FFFFFF; --c3:#7C8A9C; --c4:#26A263;
+    --r1:#E5484D; --r2:#E6B400; --terra:#455266;
+    --shadow:0 1px 2px rgba(20,35,55,.05), 0 10px 30px -16px rgba(20,35,55,.20);
+    --sans:'IBM Plex Sans',system-ui,sans-serif;
+    --mono:'IBM Plex Mono',ui-monospace,monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    background:
+      radial-gradient(1000px 560px at 82% -6%, rgba(16,179,160,.06), transparent 60%),
+      radial-gradient(820px 480px at 6% 2%, rgba(46,143,214,.06), transparent 58%),
+      var(--bg);
+    color:var(--hi);font-family:var(--sans);line-height:1.55;-webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1020px;margin:0 auto;padding:38px 22px 90px}
+
+  .eyebrow{font-family:var(--mono);font-size:11.5px;letter-spacing:.28em;text-transform:uppercase;
+    color:var(--teal-ink);margin:0 0 14px;display:flex;align-items:center;gap:10px}
+  .eyebrow::before{content:"";width:22px;height:1px;background:var(--trace)}
+  h1{font-size:clamp(27px,5vw,44px);line-height:1.06;margin:0 0 14px;font-weight:700;letter-spacing:-.02em}
+  h1 .u{color:var(--trace)}
+  .lede{max-width:64ch;color:var(--mid);font-size:16.5px;margin:0}
+
+  .panel{background:var(--surface);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow)}
+
+  /* config tabs */
+  .tabs{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+  .tab{flex:1;min-width:180px;text-align:left;cursor:pointer;background:var(--surface);
+    border:1px solid var(--border);border-radius:13px;padding:13px 16px;box-shadow:var(--shadow);
+    transition:border-color .2s,box-shadow .2s,transform .06s;display:flex;flex-direction:column;gap:3px}
+  .tab:hover{border-color:var(--dim)}
+  .tab:active{transform:translateY(1px)}
+  .tab:focus-visible{outline:2px solid var(--trace);outline-offset:2px}
+  .tab .n{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+  .tab .t{font-weight:600;font-size:15px}
+  .tab[aria-selected="true"]{border-color:var(--trace);box-shadow:0 0 0 1px var(--trace),var(--shadow)}
+  .tab[aria-selected="true"] .n{color:var(--teal-ink)}
+
+  .subtabs{display:flex;gap:8px;margin:14px 0 0;align-items:center}
+  .subtabs .lb{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-right:2px}
+  .subtab{font-family:var(--mono);font-size:12.5px;padding:7px 14px;border-radius:8px;border:1px solid var(--border);
+    background:var(--surface);cursor:pointer;color:var(--mid);transition:.15s}
+  .subtab:hover{border-color:var(--dim)}
+  .subtab:focus-visible{outline:2px solid var(--trace);outline-offset:2px}
+  .subtab[aria-selected="true"]{border-color:var(--trace);color:var(--teal-ink);background:rgba(16,179,160,.08)}
+
+  /* work area */
+  .work{display:grid;grid-template-columns:1fr 320px;gap:14px;margin-top:14px}
+  .stage{padding:10px 6px 4px;position:relative;overflow:hidden}
+  .stage svg{display:block;width:100%;height:auto}
+  .caption{padding:2px 16px 14px;font-family:var(--mono);font-size:11.5px;color:var(--dim);
+    display:flex;flex-wrap:wrap;gap:6px 16px}
+  .lg{display:inline-flex;align-items:center;gap:6px}
+  .lg .dot{width:10px;height:10px;border-radius:50%;flex:none}
+  .lg .dot.w{border:1px solid #98A6B6}
+
+  /* montage panel */
+  .montage{padding:18px 18px 20px;display:flex;flex-direction:column}
+  .montage .h{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--dim);margin:0 0 12px;font-weight:600}
+  .eqrow{display:flex;align-items:center;gap:9px;font-family:var(--mono);font-size:13.5px;
+    padding:8px 0;border-bottom:1px solid var(--border-soft)}
+  .eqrow:last-of-type{border-bottom:none}
+  .eqrow .cdot{width:11px;height:11px;border-radius:50%;flex:none}
+  .eqrow.empty{color:var(--dim)}
+  .ref-r1{color:var(--r1);font-weight:600}
+  .ref-r2{color:#B58900;font-weight:600}
+  .ref-avg{color:var(--teal-ink);font-weight:600}
+  .rstate{margin-top:14px;font-family:var(--mono);font-size:12px;color:var(--mid);
+    background:var(--surface-2);border:1px solid var(--border-soft);border-radius:9px;padding:11px 12px;line-height:1.7}
+  .rstate .off{color:var(--dim)}
+  .when{margin-top:14px;font-size:14px;color:var(--mid);border-left:3px solid var(--trace);padding-left:13px}
+  .when b{color:var(--hi)}
+
+  .section-label{font-family:var(--mono);font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--dim);margin:46px 0 16px;display:flex;align-items:center;gap:10px}
+  .section-label::before{content:"";width:18px;height:1px;background:var(--border)}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .card{padding:18px 18px 20px}
+  .card .idx{font-family:var(--mono);font-size:11px;color:var(--dim);letter-spacing:.1em}
+  .card h3{font-size:15.5px;margin:10px 0 8px;font-weight:600}
+  .card p{margin:0;color:var(--mid);font-size:13.5px}
+  .card .bar{height:2px;width:34px;border-radius:2px;margin-top:2px}
+
+  .quiz{padding:22px 20px 24px;margin-top:16px}
+  .quiz h2{margin:0 0 4px;font-size:20px}
+  .quiz .sub{color:var(--mid);margin:0 0 18px;font-size:14.5px}
+  .q{border-top:1px solid var(--border-soft);padding:18px 0}
+  .q:first-of-type{border-top:none;padding-top:4px}
+  .q .qn{font-family:var(--mono);font-size:11px;color:var(--dim);letter-spacing:.1em}
+  .q .qt{font-weight:600;margin:6px 0 12px;font-size:15.5px}
+  .opts{display:flex;flex-direction:column;gap:8px}
+  .opt{text-align:left;background:var(--surface);border:1px solid var(--border);color:var(--hi);
+    border-radius:10px;padding:11px 13px;font-family:var(--sans);font-size:14px;cursor:pointer;
+    transition:border-color .15s,background .15s;display:flex;align-items:center;gap:11px}
+  .opt:hover:not(:disabled){border-color:var(--dim);background:var(--surface-2)}
+  .opt:focus-visible{outline:2px solid var(--trace);outline-offset:2px}
+  .opt .mk{width:20px;height:20px;border-radius:50%;border:1.5px solid var(--dim);flex:none;
+    display:grid;place-items:center;font-family:var(--mono);font-size:12px;color:var(--dim)}
+  .opt.correct{border-color:var(--trace);background:rgba(16,179,160,.10)}
+  .opt.correct .mk{border-color:var(--trace);color:var(--teal-ink)}
+  .opt.wrong{border-color:var(--alert);background:rgba(229,72,77,.08)}
+  .opt.wrong .mk{border-color:var(--alert);color:var(--alert)}
+  .opt:disabled{cursor:default}
+  .fb{font-size:13.5px;margin-top:10px;color:var(--mid);display:none;padding-left:2px}
+  .fb.show{display:block}
+  .fb b{color:var(--hi)}
+  .score{margin-top:20px;padding:16px;border:1px solid var(--border);border-radius:12px;
+    background:var(--surface-2);display:none;align-items:center;gap:14px}
+  .score.show{display:flex}
+  .score .big{font-family:var(--mono);font-size:26px;font-weight:600;color:var(--teal-ink)}
+  .score .txt{font-size:14px;color:var(--mid)}
+  .reset{margin-left:auto;background:none;border:1px solid var(--border);color:var(--mid);
+    font-family:var(--mono);font-size:12px;padding:8px 12px;border-radius:8px;cursor:pointer}
+  .reset:hover{border-color:var(--dim);color:var(--hi)}
+  .foot{margin-top:40px;font-family:var(--mono);font-size:11px;color:var(--dim);letter-spacing:.06em;text-align:center}
+
+  @media(max-width:820px){ .work{grid-template-columns:1fr} .cards{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <p class="eyebrow">Neuroprime Academy · Módulo 2 · Montagem</p>
+    <h1>Configurações de <span class="u">referência</span></h1>
+    <p class="lede">Um equipamento de <b>4 canais ativos</b> (C1–C4) e <b>2 referências</b> (R1, R2) pode
+    fechar circuito de três formas diferentes. Escolha uma configuração abaixo e veja como cada canal se
+    conecta à sua referência na cabeça (vista de cima). O <b>Terra</b> está presente em todas.</p>
+  </header>
+
+  <!-- config selector -->
+  <div class="tabs" id="tabs" role="tablist" aria-label="Configurações de referência">
+    <button class="tab" role="tab" data-cfg="c1" aria-selected="true">
+      <span class="n">Configuração 1</span><span class="t">Referência comum</span></button>
+    <button class="tab" role="tab" data-cfg="c2" aria-selected="false">
+      <span class="n">Configuração 2</span><span class="t">Duas independentes</span></button>
+    <button class="tab" role="tab" data-cfg="c3" aria-selected="false">
+      <span class="n">Configuração 3</span><span class="t">Média das referências</span></button>
+  </div>
+
+  <div class="subtabs" id="subtabs" style="display:none">
+    <span class="lb">Exemplo</span>
+    <button class="subtab" data-sub="a" aria-selected="true">A · canais 1–4</button>
+    <button class="subtab" data-sub="b" aria-selected="false">B · só canais 1 e 3</button>
+  </div>
+
+  <!-- work area -->
+  <div class="work">
+    <section class="panel stage" aria-label="Cabeça vista de cima com a montagem selecionada">
+      <svg viewBox="0 0 500 470" role="img" id="head" aria-label="Vista de topo da cabeça no padrão 10-20 com os eletrodos da configuração selecionada">
+        <defs>
+          <radialGradient id="scalp" cx="42%" cy="34%" r="72%">
+            <stop offset="0%" stop-color="#FBFCFE"/><stop offset="70%" stop-color="#ECF1F7"/><stop offset="100%" stop-color="#DDE5EF"/>
+          </radialGradient>
+        </defs>
+        <!-- static head -->
+        <g>
+          <path d="M250,90 L233,122 L267,122 Z" fill="url(#scalp)" stroke="#C6D0DD" stroke-width="1.5" stroke-linejoin="round"/>
+          <ellipse cx="104" cy="250" rx="15" ry="26" fill="url(#scalp)" stroke="#C6D0DD" stroke-width="1.4"/>
+          <ellipse cx="396" cy="250" rx="15" ry="26" fill="url(#scalp)" stroke="#C6D0DD" stroke-width="1.4"/>
+          <circle cx="250" cy="250" r="140" fill="url(#scalp)" stroke="#C6D0DD" stroke-width="1.8"/>
+          <g fill="none" stroke="#D5DEEA" stroke-width="1.6" opacity=".8" stroke-linecap="round">
+            <path d="M250,120 C250,180 250,320 250,380"/>
+            <path d="M198,140 C176,200 176,300 198,360"/>
+            <path d="M302,140 C324,200 324,300 302,360"/>
+            <path d="M150,170 C138,220 138,282 152,330"/>
+            <path d="M350,170 C362,220 362,282 348,330"/>
+          </g>
+          <g stroke="#C4CEDB" stroke-width="1.3" stroke-dasharray="4 5" opacity=".9">
+            <line x1="250" y1="112" x2="250" y2="388"/>
+            <line x1="112" y1="250" x2="388" y2="250"/>
+          </g>
+        </g>
+        <!-- dynamic layers -->
+        <g id="wiring"></g>
+        <g id="nodes"></g>
+        <!-- terra (always present) -->
+        <g id="terra"></g>
+      </svg>
+      <div class="caption">
+        <span class="lg"><span class="dot" style="background:var(--c1)"></span>C1</span>
+        <span class="lg"><span class="dot w" style="background:var(--c2)"></span>C2</span>
+        <span class="lg"><span class="dot" style="background:var(--c3)"></span>C3</span>
+        <span class="lg"><span class="dot" style="background:var(--c4)"></span>C4</span>
+        <span class="lg"><span class="dot" style="background:var(--r1)"></span>R1</span>
+        <span class="lg"><span class="dot" style="background:var(--r2)"></span>R2</span>
+        <span class="lg"><span class="dot" style="background:var(--terra)"></span>Terra</span>
+      </div>
+    </section>
+
+    <section class="panel montage" aria-live="polite">
+      <p class="h" id="m-title">Montagem</p>
+      <div id="m-rows"></div>
+      <div class="rstate" id="m-refs"></div>
+      <div class="when" id="m-when"></div>
+    </section>
+  </div>
+
+  <!-- concept cards -->
+  <p class="section-label">As três configurações, em resumo</p>
+  <div class="cards">
+    <div class="panel card"><div class="idx">01</div><div class="bar" style="background:var(--r1)"></div>
+      <h3>Referência comum</h3>
+      <p>Uma única referência (R1) para todos os canais; R2 desligada. É o registro monopolar clássico —
+      todos os canais medidos contra o mesmo ponto.</p></div>
+    <div class="panel card"><div class="idx">02</div><div class="bar" style="background:var(--r2)"></div>
+      <h3>Duas independentes</h3>
+      <p>R1 e R2 trabalham separadas: canais 1 e 2 fecham com R2, canais 3 e 4 com R1. Bom para dar a
+      cada hemisfério a sua própria referência, sem misturar os lados.</p></div>
+    <div class="panel card"><div class="idx">03</div><div class="bar" style="background:var(--trace)"></div>
+      <h3>Média das referências</h3>
+      <p>Todos os canais são referenciados à média das duas, ½(A1+A2) — as "orelhas ligadas".
+      Equilibra os lados e evita privilegiar um hemisfério.</p></div>
+  </div>
+
+  <!-- quiz -->
+  <p class="section-label">Fixando o conceito</p>
+  <section class="panel quiz" id="quiz">
+    <h2>Mini-quiz</h2>
+    <p class="sub">Três perguntas rápidas sobre as configurações. Escolha e veja o retorno na hora.</p>
+    <div id="quiz-body"></div>
+    <div class="score" id="score">
+      <span class="big" id="score-big">0/3</span>
+      <span class="txt" id="score-txt"></span>
+      <button class="reset" id="reset">Refazer</button>
+    </div>
+  </section>
+
+  <p class="foot">Neuroprime Academy — ferramenta de apoio à aula · uso didático</p>
+</div>
+
+<script>
+/* ---------- positions on the 10-20 top view ---------- */
+const POS = {
+  F3:[206,182], F4:[294,182], F7:[164,206], F8:[336,206],
+  C3:[196,250], C4:[304,250], T4:[350,250], P4:[300,320],
+  A1:[100,250], A2:[400,250], Fpz:[250,160]
+};
+const HUB = [250,254];
+
+const CH_FILL   = {1:'#2E8FD6',2:'#FFFFFF',3:'#7C8A9C',4:'#26A263'};
+const CH_STROKE = {1:'#2E8FD6',2:'#98A6B6',3:'#6E7C8E',4:'#1F8B54'};
+const CH_TEXT   = {1:'#2E8FD6',2:'#6E7C8E',3:'#6E7C8E',4:'#1F8B54'};
+const REF_FILL  = {R1:'#E5484D',R2:'#E6B400'};
+const REF_STROKE= {R1:'#C93A3E',R2:'#C99A00'};
+const REF_TEXT  = {R1:'#E5484D',R2:'#B58900'};
+const LINE_COLOR= {R1:'#E5484D',R2:'#E6B400',AVG:'#10B3A0'};
+
+/* ---------- configuration data ---------- */
+const CONFIGS = {
+  c1:{ title:'Configuração 1 · Referência comum',
+    channels:[{ch:1,pos:'F4',ref:'R1'},{ch:2,pos:'C4',ref:'R1'},{ch:3,pos:'T4',ref:'R1'},{ch:4,pos:'P4',ref:'R1'}],
+    R1:{on:true,pos:'A2'}, R2:{on:false,pos:'A1'}, avg:false,
+    when:'A montagem mais simples: uma <b>única referência (R1)</b> compartilhada por todos os canais — o registro monopolar clássico. A <b>R2 fica desligada</b>. Útil quando você quer comparar todos os canais contra o mesmo ponto.' },
+  c2a:{ title:'Configuração 2 · Duas independentes (exemplo A)',
+    channels:[{ch:1,pos:'F3',ref:'R2'},{ch:2,pos:'C3',ref:'R2'},{ch:3,pos:'F4',ref:'R1'},{ch:4,pos:'C4',ref:'R1'}],
+    R1:{on:true,pos:'A2'}, R2:{on:true,pos:'A1'}, avg:false,
+    when:'Canais <b>1 e 2 fecham com R2</b>; canais <b>3 e 4 fecham com R1</b>. Aqui cada hemisfério usa a orelha do seu lado — <b>duas referências separadas</b>, sem misturar os lados.' },
+  c2b:{ title:'Configuração 2 · Duas independentes (exemplo B)',
+    channels:[{ch:1,pos:'F3',ref:'R2'},{ch:2,pos:null,ref:'R2'},{ch:3,pos:'F4',ref:'R1'},{ch:4,pos:null,ref:'R1'}],
+    R1:{on:true,pos:'A2'}, R2:{on:true,pos:'A1'}, avg:false,
+    when:'Mesma lógica, mas só os canais 1 e 3 têm eletrodo: <b>R2 fecha com o canal 1 (F3)</b> e <b>R1 com o canal 3 (F4)</b>. Os canais 2 e 4 ficam <b>sem eletrodo</b>. É como se usam duas referências independentes ao mesmo tempo.' },
+  c3:{ title:'Configuração 3 · Média das referências',
+    channels:[{ch:1,pos:'F3',ref:'AVG'},{ch:2,pos:'F4',ref:'AVG'},{ch:3,pos:'F7',ref:'AVG'},{ch:4,pos:'F8',ref:'AVG'}],
+    R1:{on:true,pos:'A1'}, R2:{on:true,pos:'A2'}, avg:true,
+    when:'Todos os canais são referenciados à <b>média das duas referências, ½(A1+A2)</b> — as "orelhas ligadas". Equilibra os lados e dá uma referência comum sem privilegiar um hemisfério.' }
+};
+
+/* ---------- SVG builders ---------- */
+function line(a,b,color){
+  return '<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="'+color+'" stroke-width="2.6" stroke-linecap="round" opacity="0.55"/>';
+}
+function elec(x,y,o){
+  const r = o.r||11;
+  let s='';
+  if(o.off){
+    s+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#EDF1F6" stroke="#B7C0CC" stroke-width="2" stroke-dasharray="3 3"/>';
+  }else{
+    s+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+o.fill+'" stroke="'+o.stroke+'" stroke-width="2.4"/>';
+    s+='<ellipse cx="'+(x-3)+'" cy="'+(y-3)+'" rx="3.2" ry="2" fill="#fff" opacity="0.6"/>';
+  }
+  if(o.ground){
+    const gy=y+r+4;
+    s+='<g stroke="'+o.stroke+'" stroke-width="1.6" stroke-linecap="round">'+
+       '<line x1="'+(x-6)+'" y1="'+gy+'" x2="'+(x+6)+'" y2="'+gy+'"/>'+
+       '<line x1="'+(x-3.5)+'" y1="'+(gy+3)+'" x2="'+(x+3.5)+'" y2="'+(gy+3)+'"/>'+
+       '<line x1="'+(x-1.5)+'" y1="'+(gy+6)+'" x2="'+(x+1.5)+'" y2="'+(gy+6)+'"/></g>';
+  }
+  const ty = y + r + (o.ground?21:14);
+  s+='<text x="'+x+'" y="'+ty+'" text-anchor="middle" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="'+o.textColor+'">'+o.main+'</text>';
+  if(o.sub) s+='<text x="'+x+'" y="'+(ty+12)+'" text-anchor="middle" font-family="var(--sans)" font-size="9.5" fill="#8A97A8">'+o.sub+'</text>';
+  return s;
+}
+
+/* ---------- state ---------- */
+let currentTab='c1', currentSub='a';
+function activeCfg(){
+  if(currentTab==='c1') return CONFIGS.c1;
+  if(currentTab==='c3') return CONFIGS.c3;
+  return currentSub==='a'?CONFIGS.c2a:CONFIGS.c2b;
+}
+
+/* ---------- render ---------- */
+function render(){
+  const cfg = activeCfg();
+  let wiring='', nodes='';
+
+  if(cfg.avg){
+    cfg.channels.forEach(c=>{ if(c.pos) wiring+=line(POS[c.pos],HUB,LINE_COLOR.AVG); });
+    wiring+=line(POS[cfg.R1.pos],HUB,LINE_COLOR.R1);
+    wiring+=line(POS[cfg.R2.pos],HUB,LINE_COLOR.R2);
+    nodes+='<circle cx="'+HUB[0]+'" cy="'+HUB[1]+'" r="13" fill="#fff" stroke="'+LINE_COLOR.AVG+'" stroke-width="2.2"/>';
+    nodes+='<text x="'+HUB[0]+'" y="'+(HUB[1]+4)+'" text-anchor="middle" font-family="var(--mono)" font-size="9" fill="'+LINE_COLOR.AVG+'" font-weight="600">avg</text>';
+    nodes+='<text x="'+HUB[0]+'" y="'+(HUB[1]+28)+'" text-anchor="middle" font-family="var(--mono)" font-size="10" fill="#0A8074">½(A1+A2)</text>';
+  }else{
+    cfg.channels.forEach(c=>{
+      if(c.pos && cfg[c.ref] && cfg[c.ref].on){
+        wiring+=line(POS[c.pos],POS[cfg[c.ref].pos],LINE_COLOR[c.ref]);
+      }
+    });
+  }
+
+  // channel electrodes
+  cfg.channels.forEach(c=>{
+    if(!c.pos) return;
+    const p=POS[c.pos];
+    nodes+=elec(p[0],p[1],{fill:CH_FILL[c.ch],stroke:CH_STROKE[c.ch],main:c.pos,sub:'Canal '+c.ch,textColor:CH_TEXT[c.ch]});
+  });
+  // references
+  [['R1',cfg.R1],['R2',cfg.R2]].forEach(([name,ref])=>{
+    const p=POS[ref.pos];
+    if(ref.on){
+      nodes+=elec(p[0],p[1],{fill:REF_FILL[name],stroke:REF_STROKE[name],main:name,sub:ref.pos,textColor:REF_TEXT[name]});
+    }else{
+      nodes+=elec(p[0],p[1],{off:true,main:name,sub:'desligado',textColor:'#98A6B6'});
+    }
+  });
+
+  document.getElementById('wiring').innerHTML=wiring;
+  document.getElementById('nodes').innerHTML=nodes;
+
+  // terra (always)
+  const t=POS.Fpz;
+  document.getElementById('terra').innerHTML =
+    elec(t[0],t[1],{fill:'#5C6B80',stroke:'#455266',main:'Terra',sub:'Fpz',textColor:'#455266',ground:true});
+
+  renderMontage(cfg);
+  syncTabs();
+}
+
+function refToken(ref){
+  if(ref==='R1') return '<span class="ref-r1">R1</span>';
+  if(ref==='R2') return '<span class="ref-r2">R2</span>';
+  return '<span class="ref-avg">½(A1+A2)</span>';
+}
+function renderMontage(cfg){
+  document.getElementById('m-title').textContent='Montagem — '+cfg.title.replace(/^Config[^·]*· /,'');
+  let rows='';
+  cfg.channels.forEach(c=>{
+    const border = c.ch===2 ? 'border:1px solid #98A6B6' : '';
+    const dot='<span class="cdot" style="background:'+CH_FILL[c.ch]+';'+border+'"></span>';
+    if(!c.pos){
+      rows+='<div class="eqrow empty">'+dot+'Ch'+c.ch+' = sem eletrodo</div>';
+    }else{
+      rows+='<div class="eqrow">'+dot+'Ch'+c.ch+' = '+c.pos+' − '+refToken(c.ref)+'</div>';
+    }
+  });
+  document.getElementById('m-rows').innerHTML=rows;
+
+  let refs;
+  if(cfg.avg){
+    refs='R1 = '+cfg.R1.pos+' · R2 = '+cfg.R2.pos+' → referência = <b>média</b><br>Terra = Fpz (estabiliza todos os canais)';
+  }else if(!cfg.R2.on){
+    refs='R1 = '+cfg.R1.pos+' · <span class="off">R2 desligada</span><br>Terra = Fpz (estabiliza todos os canais)';
+  }else{
+    refs='R1 = '+cfg.R1.pos+' · R2 = '+cfg.R2.pos+'<br>Terra = Fpz (estabiliza todos os canais)';
+  }
+  document.getElementById('m-refs').innerHTML=refs;
+  document.getElementById('m-when').innerHTML=cfg.when;
+}
+
+/* ---------- tabs ---------- */
+function syncTabs(){
+  document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected', t.dataset.cfg===currentTab));
+  const sub=document.getElementById('subtabs');
+  sub.style.display = currentTab==='c2' ? 'flex' : 'none';
+  document.querySelectorAll('.subtab').forEach(s=>s.setAttribute('aria-selected', s.dataset.sub===currentSub));
+}
+document.querySelectorAll('.tab').forEach(t=>{
+  t.addEventListener('click',()=>{ currentTab=t.dataset.cfg; render(); });
+});
+document.querySelectorAll('.subtab').forEach(s=>{
+  s.addEventListener('click',()=>{ currentSub=s.dataset.sub; render(); });
+});
+
+/* ---------- quiz ---------- */
+const QUIZ=[
+  { q:'Na configuração de referência comum, quantas referências estão ativas?',
+    opts:['As duas (R1 e R2)','Apenas uma (R1); a R2 fica desligada','Nenhuma — o terra faz o papel','Depende do número de canais'],
+    correct:1, fb:'Na referência comum, <b>só a R1</b> trabalha e fecha com todos os canais. A R2 fica desligada.' },
+  { q:'Quando faz sentido usar duas referências independentes?',
+    opts:['Para deixar o sinal mais forte','Quando queremos referências separadas — ex.: cada hemisfério com a sua orelha','Sempre que houver mais de dois canais','Para dispensar o terra'],
+    correct:1, fb:'Duas referências independentes servem para <b>não misturar os lados</b>: canais 1 e 2 com R2, canais 3 e 4 com R1.' },
+  { q:'Na configuração por média, cada canal é referenciado a quê?',
+    opts:['À R1 apenas','À orelha mais próxima','À média das duas referências, ½(A1+A2)','Ao terra (Fpz)'],
+    correct:2, fb:'Na média, todos os canais fecham com <b>½(A1+A2)</b> — as orelhas ligadas —, uma referência equilibrada.' }
+];
+const quizBody=document.getElementById('quiz-body');
+const scoreBox=document.getElementById('score');
+const scoreBig=document.getElementById('score-big');
+const scoreTxt=document.getElementById('score-txt');
+let answered=0, correctCount=0;
+function buildQuiz(){
+  quizBody.innerHTML=''; answered=0; correctCount=0; scoreBox.classList.remove('show');
+  QUIZ.forEach((item,qi)=>{
+    const q=document.createElement('div'); q.className='q';
+    q.innerHTML='<div class="qn">PERGUNTA '+(qi+1)+' / '+QUIZ.length+'</div><div class="qt">'+item.q+'</div>';
+    const opts=document.createElement('div'); opts.className='opts';
+    const letters=['A','B','C','D'];
+    item.opts.forEach((txt,oi)=>{
+      const b=document.createElement('button'); b.className='opt';
+      b.innerHTML='<span class="mk">'+letters[oi]+'</span><span>'+txt+'</span>';
+      b.addEventListener('click',()=>choose(q,opts,item,oi));
+      opts.appendChild(b);
+    });
+    const fb=document.createElement('div'); fb.className='fb';
+    q.appendChild(opts); q.appendChild(fb); quizBody.appendChild(q);
+  });
+}
+function choose(qEl,optsEl,item,oi){
+  if(qEl.dataset.done) return; qEl.dataset.done='1'; answered++;
+  optsEl.querySelectorAll('.opt').forEach((b,i)=>{
+    b.disabled=true;
+    if(i===item.correct) b.classList.add('correct');
+    if(i===oi && oi!==item.correct) b.classList.add('wrong');
+  });
+  if(oi===item.correct) correctCount++;
+  const fb=qEl.querySelector('.fb'); fb.classList.add('show');
+  fb.innerHTML=(oi===item.correct?'<b>Correto.</b> ':'<b>Quase.</b> ')+item.fb;
+  if(answered===QUIZ.length){
+    scoreBig.textContent=correctCount+'/'+QUIZ.length;
+    const msgs={3:'Perfeito — você domina as três montagens.',2:'Muito bom. Revise o ponto que escapou.',1:'No caminho. Alterne as configurações acima e observe as linhas.',0:'Sem problema — explore as três configurações e refaça.'};
+    scoreTxt.textContent=msgs[correctCount]; scoreBox.classList.add('show');
+  }
+}
+document.getElementById('reset').addEventListener('click',buildQuiz);
+
+/* init */
+buildQuiz();
+render();
+</script>
+</body>
+</html>
